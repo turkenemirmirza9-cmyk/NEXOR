@@ -1,0 +1,2 @@
+# NEXOR
+TürkCraft AI Assistant
