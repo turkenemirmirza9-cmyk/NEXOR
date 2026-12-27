@@ -12,6 +12,7 @@ import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -53,7 +54,7 @@ public class NexorPlugin extends JavaPlugin implements Listener {
             getLogger().warning("LuckPerms bulunamadi!");
         }
 
-        getLogger().info("NEXOR aktif! TurkCraft hazir.");
+        getLogger().info("NEXOR v1.1.1 aktif! TurkCraft hazir.");
     }
 
     @Override
@@ -160,7 +161,7 @@ public class NexorPlugin extends JavaPlugin implements Listener {
                 Material.NAME_TAG,
                 "OYUNCU RANK ARA",
                 "Oyuncu adini yazarak",
-                "rütbesini sorgula"
+                "rutbesini sorgula"
         ));
 
         player.openInventory(inv);
@@ -222,22 +223,29 @@ public class NexorPlugin extends JavaPlugin implements Listener {
 
         holder.setInventory(inv);
 
-        inv.setItem(11, item(
+        inv.setItem(10, item(
                 Material.IRON_SWORD,
                 "BEDWARS",
                 "Takimlarla savas!"
         ));
 
-        inv.setItem(13, item(
+        inv.setItem(12, item(
                 Material.GRASS_BLOCK,
                 "SKYBLOCK",
                 "Kendi adani gelistir!"
         ));
 
-        inv.setItem(15, item(
+        inv.setItem(14, item(
                 Material.DIAMOND_BLOCK,
                 "ONEBLOCK",
                 "Tek bloktan basla!"
+        ));
+
+        inv.setItem(16, item(
+                Material.OAK_SAPLING,
+                "SURVIVAL",
+                "Survival dunyasina git!",
+                ChatColor.GREEN + "Tiklayarak katil"
         ));
 
         inv.setItem(22, item(
@@ -337,8 +345,35 @@ public class NexorPlugin extends JavaPlugin implements Listener {
                 }
             }
 
-        } else if (title.contains("NEXOR REHBER")
-                || title.contains("NEXOR OYUNLAR")) {
+        } else if (title.contains("NEXOR OYUNLAR")) {
+
+            if (slot == 22) {
+                openMainMenu(player);
+                return;
+            }
+
+            if (slot == 16) {
+                World world = Bukkit.getWorld("smp");
+
+                if (world == null) {
+                    player.sendMessage(
+                            PREFIX + ChatColor.RED
+                                    + "smp dunyasi bulunamadi!"
+                    );
+                    return;
+                }
+
+                player.closeInventory();
+
+                player.teleport(world.getSpawnLocation());
+
+                player.sendMessage(
+                        PREFIX + ChatColor.GREEN
+                                + "Survival dunyasina hos geldin!"
+                );
+            }
+
+        } else if (title.contains("NEXOR REHBER")) {
 
             if (slot == 22) {
                 openMainMenu(player);
