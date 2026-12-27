@@ -12,7 +12,6 @@ import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -51,7 +50,7 @@ public class NexorPlugin extends JavaPlugin implements Listener {
         try {
             luckPerms = LuckPermsProvider.get();
         } catch (IllegalStateException e) {
-            getLogger().warning("LuckPerms bulunamadı!");
+            getLogger().warning("LuckPerms bulunamadi!");
         }
 
         getLogger().info("NEXOR aktif! TurkCraft hazir.");
@@ -91,8 +90,11 @@ public class NexorPlugin extends JavaPlugin implements Listener {
         return true;
     }
 
-    private ItemStack item(Material material, String name,
-                           String... lore) {
+    private ItemStack item(
+            Material material,
+            String name,
+            String... lore
+    ) {
         ItemStack stack = new ItemStack(material);
         ItemMeta meta = stack.getItemMeta();
 
@@ -105,12 +107,17 @@ public class NexorPlugin extends JavaPlugin implements Listener {
 
     private void openMainMenu(Player player) {
         MenuHolder holder = new MenuHolder();
+
         Inventory inv = Bukkit.createInventory(
                 holder, 27, ChatColor.DARK_AQUA + "NEXOR BOT"
         );
+
         holder.setInventory(inv);
 
-        ItemStack glass = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
+        ItemStack glass = new ItemStack(
+                Material.BLACK_STAINED_GLASS_PANE
+        );
+
         ItemMeta glassMeta = glass.getItemMeta();
         glassMeta.setDisplayName(" ");
         glass.setItemMeta(glassMeta);
@@ -119,38 +126,57 @@ public class NexorPlugin extends JavaPlugin implements Listener {
             inv.setItem(i, glass);
         }
 
-        inv.setItem(4, item(Material.NETHER_STAR,
+        inv.setItem(4, item(
+                Material.NETHER_STAR,
                 "MERHABA, BEN NEXOR BOT",
-                ChatColor.GRAY + "TurkCraft AI Assistant"));
+                ChatColor.GRAY + "TurkCraft AI Assistant"
+        ));
 
-        inv.setItem(10, item(Material.BOOK,
-                "REHBER", "TurkCraft yardim merkezi"));
+        inv.setItem(10, item(
+                Material.BOOK,
+                "REHBER",
+                "TurkCraft yardim merkezi"
+        ));
 
-        inv.setItem(12, item(Material.IRON_SWORD,
-                "OYUNLAR", "Oyun modlarini kesfet"));
+        inv.setItem(12, item(
+                Material.IRON_SWORD,
+                "OYUNLAR",
+                "Oyun modlarini kesfet"
+        ));
 
-        inv.setItem(14, item(Material.PLAYER_HEAD,
-                "OYUNCULAR", "Cevrimici oyuncular"));
+        inv.setItem(14, item(
+                Material.PLAYER_HEAD,
+                "OYUNCULAR",
+                "Cevrimici oyuncular"
+        ));
 
-        inv.setItem(16, item(Material.PAPER,
-                "INSTAGRAM", "Instagram toplulugumuz"));
+        inv.setItem(16, item(
+                Material.PAPER,
+                "INSTAGRAM",
+                "Instagram toplulugumuz"
+        ));
 
-        inv.setItem(22, item(Material.NAME_TAG,
+        inv.setItem(22, item(
+                Material.NAME_TAG,
                 "OYUNCU RANK ARA",
                 "Oyuncu adini yazarak",
-                "rütbesini sorgula"));
+                "rütbesini sorgula"
+        ));
 
         player.openInventory(inv);
     }
 
     private void openGuide(Player player) {
         MenuHolder holder = new MenuHolder();
+
         Inventory inv = Bukkit.createInventory(
                 holder, 27, ChatColor.DARK_AQUA + "NEXOR REHBER"
         );
+
         holder.setInventory(inv);
 
-        inv.setItem(10, item(Material.BOOK,
+        inv.setItem(10, item(
+                Material.BOOK,
                 "SUNUCU KURALLARI",
                 "1. Kufur yasak.",
                 "2. Spam yasak.",
@@ -158,49 +184,77 @@ public class NexorPlugin extends JavaPlugin implements Listener {
                 "4. Reklam yasak.",
                 "5. Oyunculari rahatsiz etmek yasak.",
                 "6. Yetkililere saygisizlik yasak.",
-                "7. Bug kullanarak avantaj saglamak yasak."));
+                "7. Bug kullanarak avantaj saglamak yasak."
+        ));
 
-        inv.setItem(12, item(Material.COMPASS,
-                "KAYIT VE GIRIS", "Sunucuya giris yardimi"));
+        inv.setItem(12, item(
+                Material.COMPASS,
+                "KAYIT VE GIRIS",
+                "Sunucuya giris yardimi"
+        ));
 
-        inv.setItem(14, item(Material.IRON_SWORD,
-                "BEDWARS", "BedWars oyun rehberi"));
+        inv.setItem(14, item(
+                Material.IRON_SWORD,
+                "BEDWARS",
+                "BedWars oyun rehberi"
+        ));
 
-        inv.setItem(16, item(Material.GRASS_BLOCK,
-                "SKYBLOCK / ONEBLOCK", "Ada oyunlari"));
+        inv.setItem(16, item(
+                Material.GRASS_BLOCK,
+                "SKYBLOCK / ONEBLOCK",
+                "Ada oyunlari"
+        ));
 
-        inv.setItem(22, item(Material.ARROW,
-                "ANA MENUYE DON"));
+        inv.setItem(22, item(
+                Material.ARROW,
+                "ANA MENUYE DON"
+        ));
 
         player.openInventory(inv);
     }
 
     private void openGames(Player player) {
         MenuHolder holder = new MenuHolder();
+
         Inventory inv = Bukkit.createInventory(
                 holder, 27, ChatColor.DARK_AQUA + "NEXOR OYUNLAR"
         );
+
         holder.setInventory(inv);
 
-        inv.setItem(11, item(Material.IRON_SWORD,
-                "BEDWARS", "Takimlarla savas!"));
+        inv.setItem(11, item(
+                Material.IRON_SWORD,
+                "BEDWARS",
+                "Takimlarla savas!"
+        ));
 
-        inv.setItem(13, item(Material.GRASS_BLOCK,
-                "SKYBLOCK", "Kendi adani gelistir!"));
+        inv.setItem(13, item(
+                Material.GRASS_BLOCK,
+                "SKYBLOCK",
+                "Kendi adani gelistir!"
+        ));
 
-        inv.setItem(15, item(Material.DIAMOND_BLOCK,
-                "ONEBLOCK", "Tek bloktan basla!"));
+        inv.setItem(15, item(
+                Material.DIAMOND_BLOCK,
+                "ONEBLOCK",
+                "Tek bloktan basla!"
+        ));
 
-        inv.setItem(22, item(Material.ARROW, "ANA MENUYE DON"));
+        inv.setItem(22, item(
+                Material.ARROW,
+                "ANA MENUYE DON"
+        ));
 
         player.openInventory(inv);
     }
 
     private void openPlayers(Player player) {
         MenuHolder holder = new MenuHolder();
+
         Inventory inv = Bukkit.createInventory(
                 holder, 54, ChatColor.DARK_AQUA + "NEXOR OYUNCULAR"
         );
+
         holder.setInventory(inv);
 
         int slot = 0;
@@ -209,18 +263,25 @@ public class NexorPlugin extends JavaPlugin implements Listener {
             if (slot >= 45) break;
 
             ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+
             SkullMeta meta = (SkullMeta) head.getItemMeta();
+
             meta.setOwningPlayer(target);
             meta.setDisplayName(ChatColor.AQUA + target.getName());
+
             meta.setLore(Arrays.asList(
                     ChatColor.GRAY + "Bilgilerini gormek icin tikla"
             ));
-            head.setItemMeta(meta);
 
+            head.setItemMeta(meta);
             inv.setItem(slot++, head);
         }
 
-        inv.setItem(49, item(Material.ARROW, "ANA MENUYE DON"));
+        inv.setItem(49, item(
+                Material.ARROW,
+                "ANA MENUYE DON"
+        ));
+
         player.openInventory(inv);
     }
 
@@ -247,36 +308,56 @@ public class NexorPlugin extends JavaPlugin implements Listener {
                 case 10 -> openGuide(player);
                 case 12 -> openGames(player);
                 case 14 -> openPlayers(player);
+
                 case 16 -> {
-                    player.sendMessage(PREFIX
-                            + "Instagram baglantisi:");
                     player.sendMessage(
-                            Component.text(ChatColor.AQUA
-                                    + INSTAGRAM)
-                                    .clickEvent(ClickEvent.openUrl(INSTAGRAM))
+                            PREFIX + "Instagram baglantisi:"
+                    );
+
+                    player.sendMessage(
+                            Component.text(ChatColor.AQUA + INSTAGRAM)
+                                    .clickEvent(
+                                            ClickEvent.openUrl(INSTAGRAM)
+                                    )
                     );
                 }
+
                 case 22 -> {
                     player.closeInventory();
+
                     rankSearch.add(player.getUniqueId());
-                    player.sendMessage(PREFIX
-                            + "Rankini aramak istedigin oyuncunun adini yaz.");
-                    player.sendMessage(PREFIX
-                            + "Iptal etmek icin: iptal");
+
+                    player.sendMessage(
+                            PREFIX + "Rankini aramak istedigin oyuncunun adini yaz."
+                    );
+
+                    player.sendMessage(
+                            PREFIX + "Iptal etmek icin: iptal"
+                    );
                 }
             }
+
         } else if (title.contains("NEXOR REHBER")
                 || title.contains("NEXOR OYUNLAR")) {
-            if (slot == 22) openMainMenu(player);
+
+            if (slot == 22) {
+                openMainMenu(player);
+            }
+
         } else if (title.contains("NEXOR OYUNCULAR")) {
+
             if (slot == 49) {
                 openMainMenu(player);
             } else {
                 ItemStack clicked = event.getCurrentItem();
+
                 if (clicked != null &&
                         clicked.getType() == Material.PLAYER_HEAD) {
+
                     String name = ChatColor.stripColor(
-                            clicked.getItemMeta().getDisplayName());
+                            clicked.getItemMeta().getDisplayName()
+                    );
+
                     player.closeInventory();
                     lookupRank(player, name);
                 }
@@ -291,16 +372,22 @@ public class NexorPlugin extends JavaPlugin implements Listener {
         if (!rankSearch.remove(player.getUniqueId())) return;
 
         event.setCancelled(true);
+
         String name = event.getMessage().trim();
 
         Bukkit.getScheduler().runTask(this, () -> {
+
             if (name.equalsIgnoreCase("iptal")) {
-                player.sendMessage(PREFIX + "Arama iptal edildi.");
+                player.sendMessage(
+                        PREFIX + "Arama iptal edildi."
+                );
                 return;
             }
 
             if (!name.matches("[a-zA-Z0-9_]{3,16}")) {
-                player.sendMessage(PREFIX + "Gecersiz oyuncu adi.");
+                player.sendMessage(
+                        PREFIX + "Gecersiz oyuncu adi."
+                );
                 return;
             }
 
@@ -310,60 +397,84 @@ public class NexorPlugin extends JavaPlugin implements Listener {
 
     private void lookupRank(Player viewer, String name) {
         if (luckPerms == null) {
-            viewer.sendMessage(PREFIX + "LuckPerms bulunamadi.");
+            viewer.sendMessage(
+                    PREFIX + "LuckPerms bulunamadi."
+            );
             return;
         }
 
-        viewer.sendMessage(PREFIX + name + " araniyor...");
+        viewer.sendMessage(
+                PREFIX + name + " araniyor..."
+        );
 
-        luckPerms.getUserManager().lookupUniqueId(name)
-                .thenAccept(optionalUuid -> {
-                    if (optionalUuid.isEmpty()) {
+        luckPerms.getUserManager()
+                .lookupUniqueId(name)
+                .thenAccept(uuid -> {
+
+                    if (uuid == null) {
                         Bukkit.getScheduler().runTask(this, () ->
-                                viewer.sendMessage(PREFIX
-                                        + "Oyuncu bulunamadi."));
+                                viewer.sendMessage(
+                                        PREFIX + "Oyuncu bulunamadi."
+                                )
+                        );
                         return;
                     }
 
                     luckPerms.getUserManager()
-                            .loadUser(optionalUuid.get())
+                            .loadUser(uuid)
                             .thenAccept(user -> {
+
                                 String group = user.getPrimaryGroup();
 
                                 String prefix = user.getCachedData()
-                                        .getMetaData().getPrefix();
+                                        .getMetaData()
+                                        .getPrefix();
 
                                 Bukkit.getScheduler().runTask(this, () -> {
+
                                     viewer.sendMessage(
                                             ChatColor.DARK_AQUA
-                                                    + "===== NEXOR =====");
+                                                    + "===== NEXOR ====="
+                                    );
+
                                     viewer.sendMessage(
                                             ChatColor.GRAY + "Oyuncu: "
-                                                    + ChatColor.AQUA + name);
+                                                    + ChatColor.AQUA + name
+                                    );
+
                                     viewer.sendMessage(
                                             ChatColor.GRAY + "Rank: "
-                                                    + ChatColor.GOLD + group);
+                                                    + ChatColor.GOLD + group
+                                    );
 
                                     if (prefix != null) {
                                         viewer.sendMessage(
                                                 ChatColor.GRAY + "Prefix: "
-                                                        + prefix);
+                                                        + prefix
+                                        );
                                     }
 
                                     viewer.sendMessage(
                                             ChatColor.DARK_AQUA
-                                                    + "================");
+                                                    + "================"
+                                    );
                                 });
                             });
-                }).exceptionally(error -> {
+                })
+                .exceptionally(error -> {
+
                     Bukkit.getScheduler().runTask(this, () ->
-                            viewer.sendMessage(PREFIX
-                                    + "Rank sorgusunda hata olustu."));
+                            viewer.sendMessage(
+                                    PREFIX + "Rank sorgusunda hata olustu."
+                            )
+                    );
+
                     return null;
                 });
     }
 
     private static class MenuHolder implements InventoryHolder {
+
         private Inventory inventory;
 
         public void setInventory(Inventory inventory) {
